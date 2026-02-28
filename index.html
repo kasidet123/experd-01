@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบศาลปกครอง - รอบ 2</title>
+    <meta name="description" content="แบบทดสอบความรู้เกี่ยวกับระบบศาลปกครองไทย พร้อมคำอธิบายละเอียดและเสียงประกอบ">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">ข้อสอบศาลปกครอง</h1>
+            <p class="subtitle">รอบที่ 2 - ระบบศาลปกครองที่มีการจัดตั้งขึ้น</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quizContainer">
+            <!-- Question Card -->
+            <div class="question-card" id="questionCard">
+                <div class="question-number">ข้อที่ <span id="questionNum">1</span></div>
+                <h2 class="question-text" id="questionText"></h2>
+
+                <div class="choices-container" id="choicesContainer">
+                    <!-- Choices will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Explanation Card (Hidden initially) -->
+            <div class="explanation-card hidden" id="explanationCard">
+                <div class="correct-answer">
+                    <div class="answer-badge">
+                        <svg class="answer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span>คำตอบที่ถูกต้อง</span>
+                    </div>
+                    <p class="correct-answer-text" id="correctAnswerText"></p>
+                </div>
+
+                <div class="explanation-section">
+                    <h3 class="explanation-title">อธิบายเฉลย</h3>
+                    <div class="explanation-text" id="explanationText"></div>
+                </div>
+
+                <!-- Audio Player -->
+                <div class="audio-player" id="audioPlayer">
+                    <div class="audio-controls">
+                        <button class="audio-btn play-btn" id="playBtn">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </button>
+                        <div class="audio-progress">
+                            <div class="audio-timeline" id="timeline">
+                                <div class="audio-progress-bar" id="progressBar"></div>
+                            </div>
+                            <div class="audio-time">
+                                <span id="currentTime">0:00</span>
+                                <span id="duration">0:00</span>
+                            </div>
+                        </div>
+                        <button class="audio-btn speed-btn" id="speedBtn">1x</button>
+                        <button class="audio-btn volume-btn" id="volumeBtn">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Speed Control Menu -->
+                    <div class="speed-menu hidden" id="speedMenu">
+                        <div class="speed-option" data-speed="0.5">0.5x</div>
+                        <div class="speed-option" data-speed="0.75">0.75x</div>
+                        <div class="speed-option active" data-speed="1">1x</div>
+                        <div class="speed-option" data-speed="1.25">1.25x</div>
+                        <div class="speed-option" data-speed="1.5">1.5x</div>
+                        <div class="speed-option" data-speed="2">2x</div>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" id="reviewBtn">ทบทวนข้อนี้อีกครั้ง</button>
+                    <button class="btn btn-primary" id="nextBtn">ข้อถัดไป →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-container hidden" id="resultsContainer">
+            <div class="results-card">
+                <div class="results-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="results-title">เสร็จสิ้น!</h2>
+                <p class="results-subtitle">คุณทำข้อสอบครบทั้ง 10 ข้อแล้ว</p>
+
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="score-number">
+                            <span id="scoreNum">0</span>
+                            <span class="score-total">/10</span>
+                        </div>
+                    </div>
+                    <p class="score-percentage" id="scorePercentage">0%</p>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-item correct">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-label">ถูก</div>
+                        <div class="stat-value" id="correctCount">0</div>
+                    </div>
+                    <div class="stat-item wrong">
+                        <div class="stat-icon">✗</div>
+                        <div class="stat-label">ผิด</div>
+                        <div class="stat-value" id="wrongCount">0</div>
+                    </div>
+                </div>
+
+                <div class="results-buttons">
+                    <button class="btn btn-secondary" onclick="location.reload()">ทำใหม่อีกครั้ง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioElement" preload="auto"></audio>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
